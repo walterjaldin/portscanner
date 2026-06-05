@@ -167,13 +167,29 @@ def scan_target(target, ports, timeout, delay, jitter, threads, show_closed, ban
     return target, open_ports
 
 
+def sanitize_target(target):
+    """Limpia el target eliminando protocolo, rutas, etc."""
+    target = target.strip()
+    # Eliminar protocolo (http://, https://, ftp://, etc.)
+    if "://" in target:
+        target = target.split("://", 1)[1]
+    # Eliminar ruta despues del primer /
+    if "/" in target:
+        target = target.split("/", 1)[0]
+    # Eliminar puerto explicito (ej: host:8080 -> host)
+    if ":" in target:
+        target = target.split(":", 1)[0]
+    return target
+
+
 def validate_target(target):
     """Valida que el target sea una IP o dominio valido."""
+    target = sanitize_target(target)
+
     try:
         ipaddress.ip_address(target)
         return target
     except ValueError:
-        # Podria ser un dominio, intentamos resolverlo
         try:
             socket.gethostbyname(target)
             return target
