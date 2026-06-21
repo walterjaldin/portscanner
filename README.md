@@ -18,7 +18,7 @@ Escaneo de puertos **no invasivo pero efectivo**, diseñado para evitar detecci�
 ## Instalación
 
 ```bash
-git clone https://github.com/tuusuario/portscanner.git
+git clone https://github.com/walterjaldin/portscanner.git
 cd portscanner
 chmod +x portscanner.py
 ```
